@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laravel Mastery ជាភាសាខ្មែរ — មេរៀនពី Beginner ដល់ Advanced (Foundations, MVC &amp; RESTful API)</title>
+  <meta name="description" content="មេរៀន Laravel 11+ ពេញលេញជាភាសាខ្មែរ ពីកម្រិតដំបូងរហូតដល់ Advanced រក្សាពាក្យបច្ចេកទេសជាអង់គ្លេស រួមជាមួយឧទាហរណ៍ជាក់ស្តែង បែងចែកជា ៣ ផ្នែក៖ Foundations, MVC និង RESTful API។" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d92d20'/%3E%3Cpath d='M16 6L6 11.5L16 17L26 11.5L16 6ZM6 21.5L16 27L26 21.5M6 16.5L16 22L26 16.5' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Preconnect & Google Fonts: Noto Sans Khmer + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuToggleBtn" aria-label="បើកបញ្ជីមេរៀន" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#home" class="brand-link" id="brandHomeLink">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7l9 5 9-5-9-5z"></path>
+            <path d="M3 17l9 5 9-5"></path>
+            <path d="M3 12l9 5 9-5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Laravel Mastery KH</span>
+          <span class="brand-subtitle">មេរៀន Laravel 11+ (Beginner → Advanced)</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="track-nav" aria-label="ផ្នែកមេរៀនទាំង ៣">
+      <button class="track-nav-btn active" data-track-jump="home" id="navHomeBtn">ទំព័រដើម</button>
+      <button class="track-nav-btn" data-track-jump="part1" id="navPart1Btn">១. Foundations</button>
+      <button class="track-nav-btn" data-track-jump="part2" id="navPart2Btn">២. MVC Web</button>
+      <button class="track-nav-btn" data-track-jump="part3" id="navPart3Btn">៣. RESTful API &amp; Advanced</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="search-trigger" id="openSearchBtn" aria-label="ស្វែងរកមេរៀន">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="search-label">ស្វែងរក...</span>
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </button>
+
+      <button class="icon-btn" id="fontDecBtn" title="បន្ថយទំហំអក្សរ" aria-label="បន្ថយទំហំអក្សរ">A-</button>
+      <button class="icon-btn" id="fontIncBtn" title="បង្កើនទំហំអក្សរ" aria-label="បង្កើនទំហំអក្សរ">A+</button>
+
+      <button class="icon-btn" id="themeToggleBtn" title="ប្តូរផ្ទៃភ្លឺ/ងងឹត" aria-label="ប្តូរផ្ទៃភ្លឺ/ងងឹត">
+        <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Workspace Shell -->
+  <div class="app-shell">
+    <!-- Left Curriculum Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="បញ្ជីមេរៀន Laravel">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>វឌ្ឍនភាពការសិក្សា</span>
+          <span class="progress-count" id="progressCountText">0 / 16</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarNav">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main class="main-area" id="mainArea" role="main">
+      <div class="content-container" id="contentRoot">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </main>
+
+    <!-- Right On-This-Page TOC -->
+    <aside class="toc-panel hidden" id="tocPanel" aria-label="មាតិកាក្នុងមេរៀននេះ">
+      <h2 class="toc-heading">ក្នុងមេរៀននេះ (On this page)</h2>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+  </div>
+
+  <!-- Instant Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="ស្វែងរកមេរៀន">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--text-muted)">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="ស្វែងរកមេរៀន ឬពាក្យបច្ចេកទេស (ឧ. Eloquent, Sanctum, Blade, Middleware)..." autocomplete="off" />
+        <button class="icon-btn" id="closeSearchBtn" aria-label="បិទ" style="height:28px;min-width:28px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Course Namespace Initialization -->
+  <script>
+    window.LARAVEL_COURSE = {
+      parts: [],
+      lessons: []
+    };
+  </script>
+
+  <!-- Syntax Highlighter -->
+  <script src="assets/js/highlighter.js"></script>
+
+  <!-- Modular 3-Part Curriculum Data -->
+  <script src="assets/js/lessons/part1.js"></script>
+  <script src="assets/js/lessons/part2.js"></script>
+  <script src="assets/js/lessons/part3.js"></script>
+
+  <!-- Interactive App Engine -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
