@@ -300,22 +300,24 @@
     const parts = getParts();
     const lessons = getLessons();
     const nextUnfinished = lessons.find((l) => !state.completed.has(l.id)) || lessons[0];
+    const firstPart2 = lessons.find((l) => l.partId === 'part2');
+    const firstPart3 = lessons.find((l) => l.partId === 'part3');
 
     const html = `
       <section class="hero-section">
         <div class="hero-eyebrow">LARAVEL 11+ COMPLETE KHMER CURRICULUM</div>
         <h1 class="hero-title">មេរៀន Laravel ពេញលេញជាភាសាខ្មែរ — ពីកម្រិតដំបូងរហូតដល់ Advanced</h1>
         <p class="hero-lead">
-          វគ្គសិក្សាដែលរៀបចំឡើងតាមបែបគរុកោសល្យ និងបទពិសោធន៍អភិវឌ្ឍន៍ជាក់ស្តែង ដោយពន្យល់ងាយយល់ជាភាសាខ្មែរ រក្សាទុកពាក្យបច្ចេកទេសជាភាសាអង់គ្លេស (<code>Routing</code>, <code>Eloquent ORM</code>, <code>Middleware</code>, <code>Sanctum</code>) មាន Code ពណ៌ច្បាស់លាស់ ដ្យាក្រាមស្ថាបត្យកម្ម និងគម្រោងជាក់ស្តែងទាំង <strong>MVC</strong> និង <strong>RESTful API</strong>។
+          វគ្គសិក្សាដែលរៀបចំឡើងតាមបែបគរុកោសល្យ និងបទពិសោធន៍អភិវឌ្ឍន៍ជាក់ស្តែង ដោយពន្យល់យ៉ាងលម្អិតងាយយល់ជាភាសាខ្មែរ រក្សាទុកពាក្យបច្ចេកទេសជាភាសាអង់គ្លេស (<code>Routing</code>, <code>Eloquent ORM</code>, <code>Middleware</code>, <code>Sanctum</code>) មាន Code ពណ៌ច្បាស់លាស់ ការពន្យល់កូដម្តងមួយបន្ទាត់ លំហាត់អនុវត្តផ្ទាល់ និងគម្រោងជាក់ស្តែងទាំង <strong>MVC</strong> និង <strong>RESTful API</strong>។
         </p>
         <div class="hero-actions">
           <button class="btn-primary" id="startLearningBtn" data-go="${nextUnfinished ? nextUnfinished.id : '01-introduction'}">
             ${state.completed.size > 0 ? 'បន្តការសិក្សា (Continue Learning)' : 'ចាប់ផ្តើមរៀនមេរៀនទី ១'} →
           </button>
-          <button class="btn-secondary" id="jumpMvcBtn" data-go="05-controllers-mvc">
+          <button class="btn-secondary" id="jumpMvcBtn" data-go="${firstPart2 ? firstPart2.id : '08-controllers-mvc'}">
             ទៅផ្នែកទី ២: MVC Web
           </button>
-          <button class="btn-secondary" id="jumpApiBtn" data-go="11-restful-api-intro">
+          <button class="btn-secondary" id="jumpApiBtn" data-go="${firstPart3 ? firstPart3.id : '15-restful-api-intro'}">
             ទៅផ្នែកទី ៣: RESTful API
           </button>
         </div>
@@ -407,6 +409,14 @@
      ======================================================================== */
   function renderSectionContent(section, secIdx) {
     let html = `<h2 id="sec-${secIdx}">${section.heading}</h2>`;
+    if (section.analogy) {
+      html += `
+        <div class="analogy-box">
+          <div class="analogy-title">${section.analogy.title || 'ឧទាហរណ៍ប្រៀបធៀបក្នុងជីវិតពិត (Real-World Analogy)'}</div>
+          <div>${section.analogy.body}</div>
+        </div>
+      `;
+    }
     if (section.html) {
       html += section.html;
     }
@@ -438,6 +448,16 @@
     if (section.codeTabs) {
       html += renderCodeTabs(section.codeTabs, `tabs-${secIdx}`);
     }
+    if (section.walkthrough && section.walkthrough.length) {
+      html += `
+        <div class="walkthrough-box">
+          <div class="walkthrough-title">ការពន្យល់កូដលម្អិត (Step-by-Step Code Walkthrough)</div>
+          <ul class="walkthrough-list">
+            ${section.walkthrough.map((w) => `<li>${w}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
     if (section.afterHtml) {
       html += section.afterHtml;
     }
@@ -450,6 +470,37 @@
       `;
     }
     return html;
+  }
+
+  function renderPractice(practice) {
+    if (!practice) return '';
+    return `
+      <section class="practice-section" id="sec-practice">
+        <div class="practice-header">
+          <h2 class="practice-title" style="border:none;margin:0;padding:0;">លំហាត់អនុវត្តផ្ទាល់ (Hands-On Practice)</h2>
+          <span class="meta-pill level-intermediate">អនុវត្តដោយខ្លួនឯង</span>
+        </div>
+        <p style="margin:0 0 10px;color:var(--text-primary);">${practice.prompt}</p>
+        ${
+          practice.steps && practice.steps.length
+            ? `<ol class="practice-steps">${practice.steps.map((s) => `<li>${s}</li>`).join('')}</ol>`
+            : ''
+        }
+        ${
+          practice.solution
+            ? `
+          <button class="solution-toggle" id="toggleSolutionBtn" type="button" aria-expanded="false">
+            មើលចម្លើយណែនាំ (Show Solution)
+          </button>
+          <div class="solution-panel" id="solutionPanel">
+            ${practice.solution.note ? `<p style="margin-top:0;">${practice.solution.note}</p>` : ''}
+            ${practice.solution.code ? renderCodeBlock(practice.solution.code) : ''}
+          </div>
+        `
+            : ''
+        }
+      </section>
+    `;
   }
 
   function renderQuiz(quizList, lessonId) {
@@ -512,6 +563,7 @@
         : 'level-advanced';
 
     const sectionsHtml = lesson.sections.map((sec, idx) => renderSectionContent(sec, idx)).join('');
+    const practiceHtml = renderPractice(lesson.practice);
     const quizHtml = renderQuiz(lesson.quiz, lesson.id);
 
     els.contentRoot.innerHTML = `
@@ -537,6 +589,7 @@
           ${sectionsHtml}
         </div>
 
+        ${practiceHtml}
         ${quizHtml}
 
         <div class="lesson-complete-bar">
@@ -578,6 +631,19 @@
 
     // Bind code block copy & tabs
     bindInteractiveCodeBlocks(els.contentRoot);
+
+    // Bind practice solution toggle
+    const solToggle = document.getElementById('toggleSolutionBtn');
+    const solPanel = document.getElementById('solutionPanel');
+    if (solToggle && solPanel) {
+      solToggle.addEventListener('click', () => {
+        const isOpen = solPanel.classList.toggle('open');
+        solToggle.setAttribute('aria-expanded', String(isOpen));
+        solToggle.textContent = isOpen
+          ? 'លាក់ចម្លើយណែនាំ (Hide Solution)'
+          : 'មើលចម្លើយណែនាំ (Show Solution)';
+      });
+    }
 
     // Bind quiz interactions
     els.contentRoot.querySelectorAll('.quiz-opt').forEach((btn) => {
@@ -630,6 +696,9 @@
       id: `sec-${idx}`,
       label: s.heading
     }));
+    if (lesson.practice) {
+      items.push({ id: 'sec-practice', label: 'លំហាត់អនុវត្តផ្ទាល់ (Practice)' });
+    }
     if (lesson.quiz && lesson.quiz.length) {
       items.push({ id: 'sec-quiz', label: 'សំណួរត្រួតពិនិត្យ (Quiz)' });
     }

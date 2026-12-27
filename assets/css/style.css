@@ -1739,3 +1739,115 @@ table.doc-table tr:last-child td {
     padding: 18px 16px;
   }
 }
+
+/* ==========================================================================
+   Enhanced Teaching Components: Analogy, Line-by-Line Walkthrough & Practice
+   ========================================================================== */
+.analogy-box {
+  margin: 18px 0 22px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--brand);
+}
+
+.analogy-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 0 0 6px;
+}
+
+.walkthrough-box {
+  margin: -10px 0 24px;
+  padding: 16px 20px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--border-strong);
+}
+
+.walkthrough-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+.walkthrough-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.walkthrough-list li {
+  margin-bottom: 7px;
+}
+
+.practice-section {
+  margin-top: 40px;
+  padding: 24px 26px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.practice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.practice-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.practice-steps {
+  margin: 12px 0 18px;
+  padding-left: 22px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.practice-steps li {
+  margin-bottom: 7px;
+}
+
+.solution-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.solution-toggle:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.solution-panel {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.solution-panel.open {
+  display: block;
+}
